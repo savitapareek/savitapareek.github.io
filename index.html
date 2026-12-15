@@ -12,21 +12,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Savita Pareek</title>
-<meta name="claude:search" content="A single-page academic homepage for a postdoctoral researcher in statistics and machine learning. A left sidebar shows the name, position, links and a photo; the right column lists about, publications, teaching, professional development, contact and miscellaneous sections. Bright white layout with a cardinal red accent, similar to a personal faculty or Hugo academic site.">
+<meta name="claude:search" content="A single-page academic homepage for a postdoctoral researcher in statistics and machine learning. A left sidebar shows the name, position, links and a photo; the right column lists about, publications, teaching, professional development, contact and miscellaneous sections. Soft off-white layout with a muted red accent, similar to a personal faculty or Hugo academic site.">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 <style>
   :root {
     color-scheme: light dark;
-    --accent: light-dark(#A31F34, #ff8a9a);   /* MIT cardinal red */
-    --accent-soft: light-dark(#fbeef0, #3a1a20);
-    --ink: light-dark(#16181d, #eef0f3);
-    --body: light-dark(#2b2f36, #d6d9de);
-    --muted: light-dark(#5b6270, #a3a9b4);
-    --border: light-dark(#e6e8ec, #2c3038);
-    --bg: light-dark(#ffffff, #14161a);
-    --side: light-dark(#f6f7f9, #1b1e23);
+    --accent: light-dark(#9a3b4a, #f0a3ae);   /* softened MIT red */
+    --accent-soft: light-dark(#f7eef0, #33232a);
+    --ink: light-dark(#2a2d33, #e6e8eb);
+    --body: light-dark(#3d424a, #cfd3d9);
+    --muted: light-dark(#6b7280, #9ca3af);
+    --border: light-dark(#ececec, #2c3038);
+    --bg: light-dark(#fdfdfc, #16181b);
+    --side: light-dark(#f8f8f6, #1c1f23);
   }
   :root[data-theme=light] { color-scheme: light; }
   :root[data-theme=dark] { color-scheme: dark; }
@@ -57,7 +57,7 @@
     min-height: 100vh;
   }
 
-  /* ── SIDEBAR: photo first, then name, position, address, links ── */
+  /* ── SIDEBAR: name, role, links, menu, photo ── */
   .sidebar {
     background: var(--side);
     border-right: 1px solid var(--border);
@@ -86,14 +86,14 @@
     font-size: 1.75rem; font-weight: 600; line-height: 1.15;
     color: var(--ink); margin-bottom: 0.4rem;
   }
-  .role { font-size: 1rem; color: var(--ink); font-weight: 600; }
+  .role { font-size: 1rem; color: var(--muted); font-weight: 600; margin-bottom: 1.2rem; }
   .inst { font-size: 0.95rem; color: var(--muted); margin-bottom: 1.2rem; }
   .address { font-size: 0.92rem; color: var(--muted); margin: 0.8rem 0 1.2rem; line-height: 1.45; }
 
   .sidebar-links { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.95rem; margin-bottom: 1.6rem; }
   .sidebar-links a { color: var(--body); display: flex; align-items: center; gap: 0.6rem; }
   .sidebar-links a:hover { color: var(--accent); text-decoration: none; }
-  .sidebar-links i { width: 18px; text-align: center; color: var(--accent); }
+  .sidebar-links i { width: 18px; text-align: center; color: var(--muted); }
 
   .sidebar nav { display: flex; flex-direction: column; border-top: 1px solid var(--border); padding-top: 1rem; }
   .sidebar nav a {
@@ -111,7 +111,7 @@
     font-size: 1.6rem; font-weight: 600; line-height: 1.1;
     color: var(--ink);
     margin-bottom: 1.1rem; padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--accent);
+    border-bottom: 1px solid var(--border);
   }
 
   .bio p { margin-bottom: 0.9rem; }
@@ -119,8 +119,8 @@
 
   .group { margin-bottom: 1.8rem; }
   .group h3 {
-    font-size: 1.1rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 0.7rem;
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.7rem;
   }
 
   /* PUBLICATIONS */
@@ -138,10 +138,10 @@
   .pub-links { display: flex; gap: 0.4rem; margin-top: 0.35rem; flex-wrap: wrap; }
   .pub-links a {
     font-size: 0.82rem; font-weight: 600; color: var(--accent);
-    border: 1px solid var(--accent); border-radius: 999px;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--bg);
     padding: 0.05rem 0.65rem;
   }
-  .pub-links a:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+  .pub-links a:hover { background: var(--accent-soft); border-color: var(--accent); text-decoration: none; }
 
   .cite-box {
     margin-top: 0.5rem;
@@ -163,7 +163,9 @@
   .list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
   .list li > span { font-size: 0.92rem; color: var(--muted); white-space: nowrap; }
   .list .pub-venue { font-size: 0.92rem; }
-  .eval { color: var(--accent); font-weight: 600; }
+  .eval { color: var(--muted); }
+  .social { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .social i { margin-right: 0.3rem; }
 
   footer { padding: 1.5rem 0 0; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); }
 
@@ -190,7 +192,7 @@
     <div class="sidebar-links">
       <a href="CV_savita_Nov25.pdf" target="_blank"><i class="fas fa-file-lines"></i> CV (PDF)</a>
       <a href="https://scholar.google.com/citations?user=ZjPN4DAAAAAJ&amp;hl=en" target="_blank"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
-       </div>
+    </div>
 
     <nav>
       <a href="#about">About</a>
@@ -401,7 +403,7 @@
       <h2>Teaching</h2>
       <ul class="list">
         <li><div><strong>MIT Sloan</strong>, Curriculum Developer: Statistical Inference and Linear Models (Ph.D.)</div><span>2026 – present</span></li>
-        <li><div><strong>MIT SERC</strong>, Learning Lab Director: Computing, Society and Ethics</div><span>2026 - present</span></li>
+        <li><div><strong>MIT SERC</strong>, Learning Lab Director: Computing, Society and Ethics</div><span>2026 – present</span></li>
         <li><div><strong>Auburn University</strong>, Instructor: Fundamentals of Statistical Inference I <span class="eval">(eval 5.8/6.0)</span>, Introduction to Data Science, Probability &amp; Statistics II</div><span>2024 – 2025</span></li>
         <li><div><strong>IIT Bombay</strong>, Teaching Assistant: Introduction to Probability, Regression Analysis</div><span>2019 – 2020</span></li>
         <li><div><strong>Certifications</strong>: Kaufman Teaching Certificate (MIT, ongoing), AUSSI Teaching Enhancement (Auburn)</div><span>2025 – 2026</span></li>
@@ -422,9 +424,10 @@
       <h2>Contact</h2>
       <div class="bio">
         <p><a href="mailto:savita97@mit.edu">savita97@mit.edu</a> &nbsp;|&nbsp; <a href="mailto:savy.pareek@gmail.com">savy.pareek@gmail.com</a></p>
-         <a href="https://github.com/savitapareek" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://www.linkedin.com/in/savita-pareek" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
- 
+        <p class="social">
+          <a href="https://github.com/savitapareek" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/savita-pareek" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        </p>
       </div>
     </section>
 
